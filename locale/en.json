@@ -1,0 +1,20 @@
+{
+  "checkUpdate": "Check for updates",
+  "updateNow": "Update now",
+  "checking": "Checking…",
+  "upToDate": "Already on the latest RC",
+  "checkFailed": "Check failed. Please try again.",
+  "confirmTitle": "Update DSH Web",
+  "confirmDescription": "Update {from} to {to}: all installed plugins will be disabled first, re-enabled one by one after installation (incompatible ones stay disabled), and DSH Web will restart. Active sessions will be interrupted.",
+  "confirmCancel": "Cancel",
+  "confirmOk": "Update",
+  "updating": "Updating…",
+  "updateStarted": "Update started. This page will refresh when finished.",
+  "updateFailed": "Update failed: {reason}",
+  "updateDone": "Updated to {to}",
+  "updateSkipped": "Kept disabled (incompatible): {names}",
+  "statusRunning": "Updating ({step})…",
+  "statusFailed": "Last update failed: {reason}",
+  "checkError": "Could not fetch version information",
+  "updateError": "Could not start the update"
+}

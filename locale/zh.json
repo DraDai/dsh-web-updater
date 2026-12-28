@@ -1,0 +1,20 @@
+{
+  "checkUpdate": "检查更新",
+  "updateNow": "去更新",
+  "checking": "正在检查…",
+  "upToDate": "已是最新 RC",
+  "checkFailed": "检查更新失败，请稍后重试",
+  "confirmTitle": "更新 DSH Web",
+  "confirmDescription": "将 {from} 更新到 {to}：先停用全部已安装插件，升级完成后逐个重新启用（不兼容的插件保持停用），并重启 DSH Web，当前会话会中断。",
+  "confirmCancel": "取消",
+  "confirmOk": "确认更新",
+  "updating": "正在更新…",
+  "updateStarted": "已开始更新，完成后页面将自动刷新",
+  "updateFailed": "更新失败：{reason}",
+  "updateDone": "已更新到 {to}",
+  "updateSkipped": "以下插件因版本不兼容已保持停用：{names}",
+  "statusRunning": "正在更新（{step}）…",
+  "statusFailed": "上次更新失败：{reason}",
+  "checkError": "无法获取版本信息",
+  "updateError": "无法发起更新"
+}

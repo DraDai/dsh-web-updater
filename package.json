@@ -1,0 +1,36 @@
+{
+  "name": "@dradai/dsh-web-updater",
+  "version": "1.0.0",
+  "description": "Check for newer DSH RC releases and update DSH Web from Settings.",
+  "license": "MIT",
+  "keywords": ["dsh-plugin", "deepseek-harness", "update"],
+  "publishConfig": { "access": "public" },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "updater.js",
+    "lib/*.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "scripts": { "test": "node --test", "prepublishOnly": "npm test" },
+  "engines": { "dsh": "^0.3.0-rc.2 || ^0.4.0-rc.1" },
+  "repository": { "type": "git", "url": "git+https://github.com/DraDai/dsh-web-updater.git" },
+  "homepage": "https://github.com/DraDai/dsh-web-updater#readme",
+  "bugs": { "url": "https://github.com/DraDai/dsh-web-updater/issues" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": { "platform": "web", "immediately": true, "inject": ["@deepseek-ai/dsh-client-locale"] }
+  }
+}
