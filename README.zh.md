@@ -24,7 +24,7 @@ dsh plugin --profile web add @dradai/dsh-web-updater
 
 ## 用法
 
-打开 **设置 → 通用 → 版本与更新**，「当前版本」下方一行提供两个状态：
+打开 **设置 → 通用 → 版本与更新**，在「当前版本」一行右侧注入按钮，提供两个状态：
 
 - **检查更新**：向 npm registry（默认 `https://registry.npmjs.org`，失败回退 `https://registry.npmmirror.com`）查询 `@deepseek-ai/dsh` 高于当前版本的 RC（忽略 alpha）。发现新 RC 后按钮变为 **去更新** 并显示目标版本。
 - **去更新**：弹出确认框后启动独立后台进程。由于更新过程会停用插件并重启 DSH Web，该进程独立于 Web 服务运行。

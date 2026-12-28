@@ -24,7 +24,7 @@ Or install from a local checkout: `dsh plugin --profile web add /path/to/dsh-web
 
 ## Usage
 
-Open **Settings → General → Version & Updates**. The row below the current version has two states:
+Open **Settings → General → Version & Updates**. A button is injected on the right side of the **Current version** row, with two states:
 
 - **Check for updates**: queries the npm registry (`https://registry.npmjs.org`, falling back to `https://registry.npmmirror.com`) for `@deepseek-ai/dsh` RC versions higher than the running version, ignoring alpha releases. When one exists, the button changes to **Update now** and shows the target version.
 - **Update now**: asks for confirmation, then launches a detached helper process. Because the update disables plugins and restarts DSH Web, the helper continues independently of the Web process.
