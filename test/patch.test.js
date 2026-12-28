@@ -50,3 +50,28 @@ test('disable blocks are removable per bundle without touching user patch', () =
   assert.equal(hasDisabledOverride(afterOnlyRestart, 'market-card'), true)
   assert.equal(stripDisableBlocks(afterOnlyRestart), original)
 })
+test('stripDisableBlocksById removes one row and cleans orphan markers', () => {
+  const original = '- id: compact\n  disabled: false\n'
+  const rows = [
+    { id: 'better-sidebar', bundle: 'dsh-better-sidebar' },
+    { id: 'forge-panel', bundle: '@deepseek-ai/dsh-experimental-forge-bundle' },
+  ]
+  const patched = buildDisableBlocks(rows, original)
+  const after = stripDisableBlocks(patched, { id: 'better-sidebar' })
+  assert.equal(after.includes('better-sidebar'), false)
+  assert.equal(after.includes('# dsh-web-updater:disabled @deepseek-ai/dsh-experimental-forge-bundle'), true)
+  assert.equal(after.includes('- id: forge-panel\n  disabled: true'), true)
+  const withOrphan = after + '# dsh-web-updater:disabled dsh-everforest\n'
+  const cleaned = stripDisableBlocks(withOrphan, null)
+})
+test('rowsToDisable never disables the updater plugin itself', () => {
+  const rows = parseDumpConfig([
+    '# == @dradai/dsh-web-updater',
+    '- id: dsh-web-updater',
+    "  name: '@dradai/dsh-web-updater'",
+    '# == dsh-better-sidebar',
+    '- id: better-sidebar',
+    '  name: dsh-better-sidebar',
+  ].join('\n'))
+  assert.deepEqual(rowsToDisable(rows).map(r => r.id), ['better-sidebar'])
+})

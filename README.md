@@ -32,7 +32,7 @@ Open **Settings → General → Version & Updates**. A button is injected on the
 The update sequence:
 
 1. Back up `cordis.patch.yml`, `package.json` and `pnpm-lock.yaml` under `$DSH_HOME/dsh-web-updater/backups/`.
-2. Disable every plugin row belonging to installed bundles except the core `@deepseek-ai/dsh-base` and `@deepseek-ai/dsh-web-app` bundles by appending `disabled: true` overrides to `cordis.patch.yml`.
+2. Disable every active plugin row belonging to installed bundles by appending `disabled: true` overrides to `cordis.patch.yml`; the core `@deepseek-ai/dsh-base` / `@deepseek-ai/dsh-web-app` bundles and this updater plugin itself stay enabled so the Web UI and progress status remain available.
 3. Run `npm install -g @deepseek-ai/dsh@<target>`.
 4. Restart DSH Web via the systemd user unit when available, otherwise via a detached self-respawn helper, and wait for the target version to answer.
 5. Re-enable the disabled bundles one by one, checking each package manifest: `engines.dsh` first, then `@deepseek-ai/dsh` / `@deepseek-ai/dsh-*` `peerDependencies` when `engines.dsh` is absent. Incompatible bundles stay disabled and are reported in the result.

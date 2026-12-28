@@ -81,3 +81,34 @@ test('runUpdate restores patch and reports failure when install fails', async ()
   assert.equal(state.status, 'failed')
   assert.equal(files.get('/profile/cordis.patch.yml'), '- id: compact\n  disabled: false\n')
 })
+test('runUpdate re-enables compatible component rows individually and leaves incompatible ones disabled', async () => {
+  const { deps, files } = makeDeps()
+  deps.runCommand = async (cmd, args) => {
+    if (args.includes('--dump-config')) return { code: 0, stdout: [
+      '# == @deepseek-ai/dsh-base',
+      '- id: hmr',
+      '  name: @deepseek-ai/dsh-hmr',
+      '# == dsh-better-sidebar',
+      '- id: better-sidebar',
+      '  name: dsh-better-sidebar',
+      '# == demo-incompatible',
+      '- id: demo-incompatible',
+      '  name: demo-incompatible',
+    ].join('\n'), stderr: '' }
+    return { code: 0, stdout: '', stderr: '' }
+  }
+  files.set('/profile/package.json', JSON.stringify({ dsh: { profile: { bundles: ['@deepseek-ai/dsh-base', 'dsh-better-sidebar', 'demo-incompatible'] } } }))
+  files.set('/profile/node_modules/dsh-better-sidebar/package.json', JSON.stringify({ name: 'dsh-better-sidebar', engines: { dsh: '^0.3.0-rc.2 || ^0.4.0-rc.1' } }))
+  await runUpdate({
+    targetVersion: '0.4.0-rc.1', currentVersion: '0.3.0-rc.2',
+    profileDir: '/profile', profileName: 'web', cliPackageDir: '/cli/node_modules/@deepseek-ai/dsh',
+    dshHome: '/home', stateFile: '/home/state.json', backupsDir: '/home/backups/1',
+    port: 8080, pluginDir: '/plugin', startArgs: [],
+  }, deps)
+  const state = JSON.parse(files.get('/home/state.json'))
+  assert.deepEqual(state.enabled, ['dsh-better-sidebar'])
+  assert.equal(state.skipped[0].name, 'demo-incompatible')
+  const patch = files.get('/profile/cordis.patch.yml')
+  assert.equal(patch.includes('better-sidebar'), false)
+  assert.equal(patch.includes('# dsh-web-updater:disabled demo-incompatible'), true)
+})

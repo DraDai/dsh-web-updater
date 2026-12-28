@@ -127,11 +127,14 @@ export function apply(ctx) {
       restartMode: plan.mode,
     }
     writeFileSync(configFile, JSON.stringify(config), { mode: 0o600 })
-    const child = spawn(process.execPath, [join(PLUGIN_DIR, 'updater.js'), configFile], {
-      detached: true,
-      stdio: 'ignore',
-      env: config.env,
-    })
+    const helperArgs = [join(PLUGIN_DIR, 'updater.js'), configFile]
+    const child = plan.mode === 'systemd'
+      ? spawn('systemd-run', [
+          '--user', '--scope', '--collect',
+          `--unit=dsh-web-updater-${randomUUID().slice(0, 8)}`,
+          process.execPath, ...helperArgs,
+        ], { detached: true, stdio: 'ignore', env: config.env })
+      : spawn(process.execPath, helperArgs, { detached: true, stdio: 'ignore', env: config.env })
     child.on('error', (error) => console.error('[dsh-web-updater] helper failed to start:', error))
     child.unref()
     return plan.mode

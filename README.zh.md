@@ -32,7 +32,7 @@ dsh plugin --profile web add @dradai/dsh-web-updater
 更新流程：
 
 1. 将 `cordis.patch.yml`、`package.json`、`pnpm-lock.yaml` 备份到 `$DSH_HOME/dsh-web-updater/backups/`。
-2. 向 `cordis.patch.yml` 追加 `disabled: true` 覆盖，停用已安装组合包（核心 `@deepseek-ai/dsh-base` 与 `@deepseek-ai/dsh-web-app` 除外）的全部插件行。
+2. 向 `cordis.patch.yml` 追加 `disabled: true` 覆盖，停用已安装组合包的全部活跃插件行；核心 `@deepseek-ai/dsh-base` / `@deepseek-ai/dsh-web-app` 与本更新插件自身保持启用，以维持 Web 界面和更新状态可见。
 3. 执行 `npm install -g @deepseek-ai/dsh@<目标版本>`。
 4. 通过 systemd 用户单元重启 DSH Web；无 systemd 时用 detached 自拉起进程重启，并等待新版本响应。
 5. 按原顺序逐个恢复停用过的组合包：先按 `engines.dsh` 判定兼容性，缺失时按 `@deepseek-ai/dsh` / `@deepseek-ai/dsh-*` 的 `peerDependencies` 判定；不兼容的组合包保持停用并写入结果。
