@@ -25,7 +25,7 @@
     "LICENSE"
   ],
   "scripts": { "test": "node --test", "prepublishOnly": "npm test" },
-  "engines": { "dsh": "^0.3.0-rc.2 || ^0.4.0-rc.1" },
+  "engines": { "dsh": "^0.3.0-rc.2 || ^0.4.0-rc.1 || ^0.4.1-alpha.1" },
   "repository": { "type": "git", "url": "git+https://github.com/DraDai/dsh-web-updater.git" },
   "homepage": "https://github.com/DraDai/dsh-web-updater#readme",
   "bugs": { "url": "https://github.com/DraDai/dsh-web-updater/issues" },

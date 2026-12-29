@@ -2,7 +2,7 @@
 
 [English](README.md) | 中文
 
-[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%2B-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%20%7C%200.4.0--rc.1%20%7C%200.4.1--alpha.1-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
 
 在 DSH Web 设置页检查新的 RC 版本并更新 DSH Web。
 
@@ -10,8 +10,8 @@
 
 | 项目 | 值 |
 |---|---|
-| 支持的 DSH | `^0.3.0-rc.2 \|\| ^0.4.0-rc.1` |
-| 已验证的 DSH | `0.3.0-rc.2`、`0.4.0-rc.1` |
+| 支持的 DSH | `^0.3.0-rc.2 \|\| ^0.4.0-rc.1 \|\| ^0.4.1-alpha.1` |
+| 已验证的 DSH | `0.3.0-rc.2`、`0.4.0-rc.1`、`0.4.0-rc.2`、`0.4.1-alpha.1` |
 | 已验证的 Node.js | 24 |
 
 ## 安装

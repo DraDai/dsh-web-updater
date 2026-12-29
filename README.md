@@ -2,7 +2,7 @@
 
 English | [中文](README.zh.md)
 
-[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%2B-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
+[![DSH](https://img.shields.io/badge/DSH-0.3.0--rc.2%20%7C%200.4.0--rc.1%20%7C%200.4.1--alpha.1-4d6bfe?style=flat-square)](https://github.com/deepseek-ai/deepseek-harness)
 
 Check for newer DSH RC releases and update DSH Web from the Settings page.
 
@@ -10,8 +10,8 @@ Check for newer DSH RC releases and update DSH Web from the Settings page.
 
 | Item | Value |
 |---|---|
-| Supported DSH | `^0.3.0-rc.2 \|\| ^0.4.0-rc.1` |
-| Verified DSH | `0.3.0-rc.2`, `0.4.0-rc.1` |
+| Supported DSH | `^0.3.0-rc.2 \|\| ^0.4.0-rc.1 \|\| ^0.4.1-alpha.1` |
+| Verified DSH | `0.3.0-rc.2`, `0.4.0-rc.1`, `0.4.0-rc.2`, `0.4.1-alpha.1` |
 | Verified Node.js | 24 |
 
 ## Install
