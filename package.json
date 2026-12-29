@@ -1,6 +1,6 @@
 {
   "name": "@dradai/dsh-web-updater",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Check for newer DSH RC releases and update DSH Web from Settings.",
   "license": "MIT",
   "keywords": ["dsh-plugin", "deepseek-harness", "update"],
